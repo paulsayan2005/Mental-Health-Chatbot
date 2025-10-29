@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-foreground`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} anitialised bg-[var(--background)] text-[var(--foreground)]`}>
         <header className="sticky top-0 z-20 border-b border-black/[.08] dark:border-white/[.12] bg-background/80 backdrop-blur">
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="/" className="font-semibold tracking-tight">CampusWell</a>
