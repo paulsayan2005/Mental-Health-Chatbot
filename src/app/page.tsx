@@ -1,6 +1,6 @@
 export default function Home() {
   const cards = [
-    { title: "AI First-Aid Chat", href: "/chat", desc: "Coping strategies and gentle guidance" },
+    { title: "Virtual Therapist", href: "/chat", desc: "Coping strategies and gentle guidance" },
     { title: "Assessments", href: "/assessments", desc: "PHQ-9, GAD-7, GHQ with instant scoring" },
     { title: "Resources", href: "/resources", desc: "Videos, audios, and guides in local languages" },
     { title: "Booking", href: "/booking", desc: "Confidential counselor appointments" },

@@ -15,17 +15,34 @@ export default function ChatPage() {
     },
   ]);
 
-  function sendMessage() {
+  const [isSending, setIsSending] = useState(false);
+
+  async function sendMessage() {
     const text = input.trim();
     if (!text) return;
     const userMsg: Message = { id: crypto.randomUUID(), role: "user", content: text };
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
-    // Mock assistant response with simple supportive pattern
-    const response = generateSupportiveReply(text);
-    const assistantMsg: Message = { id: crypto.randomUUID(), role: "assistant", content: response };
-    // Simulate latency
-    setTimeout(() => setMessages((prev) => [...prev, assistantMsg]), 400);
+    setIsSending(true);
+    try {
+      const resp = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, messages: [...messages, userMsg] }),
+      });
+      if (!resp.ok) {
+        throw new Error("Failed to fetch reply");
+      }
+      const data = await resp.json();
+      const reply: string = data.reply ?? "Sorry, I couldn't generate a response.";
+      const assistantMsg: Message = { id: crypto.randomUUID(), role: "assistant", content: reply };
+      setMessages((prev) => [...prev, assistantMsg]);
+    } catch (e) {
+      const assistantMsg: Message = { id: crypto.randomUUID(), role: "assistant", content: "There was an error getting a reply. Please try again." };
+      setMessages((prev) => [...prev, assistantMsg]);
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -36,8 +53,8 @@ export default function ChatPage() {
             <div
               className={
                 "inline-block max-w-[80%] rounded-lg px-3 py-2 text-sm " +
-                (m.role === "user" ? "bg-foreground text-background" : "bg-black/[.05] dark:bg-white/[.08]")
-              }
+                (m.role === "user"  ? "bg-white text-black"
+                  : "bg-white text-black")}
             >
               {m.content}
             </div>
@@ -52,11 +69,11 @@ export default function ChatPage() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}
         />
-        <button onClick={sendMessage} className="border rounded-md px-4 text-sm hover:bg-black/[.05] dark:hover:bg-white/[.08]">
-          Send
+        <button onClick={sendMessage} disabled={isSending} className="border rounded-md px-4 text-sm hover:bg-black/[.05] dark:hover:bg-white/[.08] disabled:opacity-60">
+          {isSending ? "Sending..." : "Send"}
         </button>
       </div>
-      <p className="text-[12px] text-black/50 dark:text-white/50 mt-1">
+      <p className="text-[12px] text-black/50 dark:text-black/50 mt-1">
         This is a demo. In production, responses are AI-guided with strong safety and crisis routing.
       </p>
     </div>
@@ -76,5 +93,6 @@ function generateSupportiveReply(text: string): string {
   }
   return "Thank you for sharing. I hear you. Would you like a short coping exercise, take an assessment (PHQ‑9/GAD‑7), or book a counselor slot?";
 }
+
 
 

@@ -30,7 +30,7 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="/" className="font-semibold tracking-tight">CampusWell</a>
             <nav className="flex items-center gap-4 text-sm">
-              <a className="hover:underline" href="/chat">AI First-Aid</a>
+              <a className="hover:underline" href="/chat">Virtual Therapist</a>
               <a className="hover:underline" href="/assessments">Assessments</a>
               <a className="hover:underline" href="/resources">Resources</a>
               <a className="hover:underline" href="/booking">Booking</a>

@@ -25,7 +25,7 @@ export default function BookingPage() {
     return (
       <div className="space-y-2">
         <h2 className="text-xl font-semibold">Booking Request Submitted</h2>
-        <p className="text-sm text-black/60 dark:text-white/60">You will receive an email confirmation from the counseling center.</p>
+        <p className="text-sm text-black/60 dark:text-black/60">You will receive an email confirmation from the counseling center.</p>
         <a href="/" className="inline-block mt-2 border rounded-md px-4 py-2 text-sm hover:bg-black/[.05] dark:hover:bg-white/[.08]">Back to Home</a>
       </div>
     );
@@ -35,7 +35,7 @@ export default function BookingPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold">Confidential Booking</h2>
-        <p className="text-sm text-black/60 dark:text-white/60">Your details are private and shared only with the assigned counselor.</p>
+        <p className="text-sm text-black/60 dark:text-black/60">Your details are private and shared only with the assigned counselor.</p>
       </div>
       <form onSubmit={submit} className="space-y-4 max-w-lg">
         <div>
@@ -64,5 +64,6 @@ export default function BookingPage() {
     </div>
   );
 }
+
 
 
