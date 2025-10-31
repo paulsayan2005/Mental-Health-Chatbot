@@ -35,7 +35,7 @@ export default function BookingPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold">Confidential Booking</h2>
-        <p className="text-sm text-black/60 dark:text-black/60">Your details are private and shared only with the assigned counselor.</p>
+        <p className="text-sm text-black/60 dark:text-white/60">Your details are private and shared only with the assigned counselor.</p>
       </div>
       <form onSubmit={submit} className="space-y-4 max-w-lg">
         <div>
